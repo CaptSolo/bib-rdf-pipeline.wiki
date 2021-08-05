@@ -9,12 +9,34 @@ The steps of the conversion are:
 1. Start with a file of MARC records in Aleph sequential format
 2. Split the file into smaller batches
 3. Preprocess using unix tools such as grep and sed, to remove some local peculiarities
+* `uniq $< | scripts/filter-duplicates.py | $(UCONV) -x Any-NFC -i | scripts/filter-fennica-repl.py >$@`
+  * [scripts/filter-duplicates.py](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/scripts/filter-duplicates.py)
+  * [scripts/filter-fennica-repl.py](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/scripts/filter-fennica-repl.py)
 4. Convert to MARCXML and enrich the MARC records, using Catmandu
+* `catmandu convert MARC --type ALEPHSEQ to MARC --type XML --fix scripts/filter-marc.fix --fix scripts/strip-personal-info.fix --fix scripts/preprocess-marc.fix --fix scripts/substitute-marc.fix`
+  * [scripts/filter-marc.fix](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/scripts/filter-marc.fix)
+  * [scripts/strip-personal-info.fix](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/scripts/strip-personal-info.fix)
+  * [scripts/preprocess-marc.fix](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/scripts/preprocess-marc.fix)
+  * [scripts/substitute-marc.fix](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/scripts/substitute-marc.fix)
+
 5. Run the Library of Congress marc2bibframe2 XSLT conversion from MARC to BIBFRAME RDF
+* `marc2bibframe2`
+
 6. Convert the BIBFRAME RDF/XML data into N-Triples format and fix up some bad URIs
+* `riot` (convert RDF/XML into N-Triples)
+* [scripts/rewrite-uris.py](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/scripts/rewrite-uris.py)
+* [scripts/filter-bad-ntriples.py](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/scripts/filter-bad-ntriples.py) (outputs errors to a log file)
+
 7. Calculate work keys (e.g. author+title combination) used later for merging data about the same creative work
+* [sparql/create-work-keys.rq](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/sparql/create-work-keys.rq)
+
 8. Convert the BIBFRAME data into Schema.org RDF in N-Triples format
+* [sparql/bf-to-schema.rq](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/sparql/bf-to-schema.rq)
+* scripts/filter-bad-ntriples.py
+
 9. Reconcile entities in the Schema.org data against external sources (e.g. YSA/YSO, Corporate names authority, RDA vocabularies)
+* [sparql/reconcile.rq](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/sparql/reconcile.rq)
+
 10. Merge the Schema.org data about the same works
 11. Calculate agent keys used for merging data about the same agent (person or organization)
 12. Merge the agents based on agent keys
