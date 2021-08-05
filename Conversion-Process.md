@@ -38,8 +38,16 @@ The steps of the conversion are:
 * [sparql/reconcile.rq](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/sparql/reconcile.rq)
 
 10. Merge the Schema.org data about the same works
+* [scripts/create-merge-transformations.py](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/scripts/create-merge-transformations.py)
+* [sparql/merge.rq](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/sparql/merge.rq)
+  * refdata/*-work-transformations.nt
 11. Calculate agent keys used for merging data about the same agent (person or organization)
+* [sparql/create-agent-keys.rq](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/sparql/create-agent-keys.rq)
+
 12. Merge the agents based on agent keys
+* [sparql/merge.rq](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/sparql/merge.rq)
+  * refdata/*-agent-transformations.nt
+
 13. Convert the raw Schema.org data to HDT format so the full data set can be queried with SPARQL from the command line
 14. Consolidate the data by e.g. rewriting URIs and moving subjects into the original work
 15. Convert the consolidated data to HDT
