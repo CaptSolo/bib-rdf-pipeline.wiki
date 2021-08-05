@@ -2,7 +2,7 @@
 
 This repository contains various scripts and configuration for converting MARC bibliographic records into RDF, for use at the National Library of Finland.
 
-The main component is a conversion pipeline driven by a Makefile that defines rules for realizing the conversion steps using command line tools.
+The main component is a conversion pipeline driven by a [Makefile](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/Makefile) that defines rules for realizing the conversion steps using command line tools.
 
 The steps of the conversion are:
 
@@ -36,6 +36,11 @@ The steps of the conversion are:
 
 9. Reconcile entities in the Schema.org data against external sources (e.g. YSA/YSO, Corporate names authority, RDA vocabularies)
 * [sparql/reconcile.rq](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/sparql/reconcile.rq)
+  * refdata/iso639-1-2-mapping.nt
+  * refdata/RDACarrierType.nt
+  * refdata/RDAContentType.nt
+  * refdata/RDAMediaType.nt
+  * refdata/cn-labels.nt
 
 10. Merge the Schema.org data about the same works
 * [scripts/create-merge-transformations.py](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/scripts/create-merge-transformations.py)
