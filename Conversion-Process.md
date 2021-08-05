@@ -49,7 +49,11 @@ The steps of the conversion are:
   * refdata/*-agent-transformations.nt
 
 13. Convert the raw Schema.org data to HDT format so the full data set can be queried with SPARQL from the command line
+* `rdf2hdt`
+
 14. Consolidate the data by e.g. rewriting URIs and moving subjects into the original work
+* [sparql/consolidate-works.rq](https://github.com/CaptSolo/bib-rdf-pipeline/blob/master/sparql/consolidate-works.rq)
+
 15. Convert the consolidated data to HDT
 16. ??? (TBD)
 17. Profit!
